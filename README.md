@@ -115,7 +115,7 @@ Speeds are for compression only: neither the byte shuffle nor quantization was t
 - **FP8 + Zstd is the smallest option,** at about 2.3–2.4x. Zstd removes a further 13–23% after quantization, because FP8's exponent bits repeat a lot.
 - **Q8_0 + Zstd reaches about 1.9–2.0x.** Q8_0's int8 values look nearly random, so Zstd saves only 0–8%.
 - **Q8_0 is much more accurate:** its best variant has 4.6–7.5x lower error than FP8's.
-- **For Q8_0 keys, per channel is 1.2–3.2x more accurate than per token,** because a few outlier channels otherwise inflate each block's scale.
+- **For Q8_0 keys, per channel is 1.2–3.2x more accurate than per token,** because a few outlier channels otherwise inflate each block's scale. The 3D plots in [`plot/README.md`](plot/README.md) show these channels.
 - **zstd -19 adds at most about 1.5% over zstd -3** on quantized data, apart from GPT-2 FP8 values (4%).
 
 ![Ratio including the non-quantized cache](results-quant/overall_ratio_with_unquantized.png)
@@ -179,5 +179,5 @@ These follow from the results above. Apart from the larger blocks and dictionari
 | `kvc.ipynb` | Notebook that generates the `kvc-*.pt` caches and visualizes them (per-layer heatmaps, L2 norms, value histograms, KIVI-style 3D surfaces) |
 | `kvc-llama2.ipynb` | Earlier notebook: loads the Llama-2 cache and compares visualizations written by different coding agents (Qwen3.8 with Hax, Claude Opus 5.5 with Claude Code) |
 | `install_pytorch.sh` | Notes for setting up PyTorch, `transformers` and Jupyter on CPU or a CUDA 12.8 GPU cluster |
-| `plot/` | Notebook output: `seq-<model>.pt` (generated token IDs), `<model>/kvc_l*.png` and `kvc_h*.png` (per-layer and per-head plots), `out-<model>.png` (3D \|K\| / \|V\| surfaces). Only `seq-<model>.pt` and `out-<model>.png` are committed; the per-layer and per-head plots are generated locally by `kvc.ipynb` |
+| `plot/` | Notebook output: `seq-<model>.pt` (generated token IDs), `<model>/kvc_l*.png` and `kvc_h*.png` (per-layer and per-head plots), `out-<model>.png` (3D \|K\| / \|V\| surfaces). Only `seq-<model>.pt` and `out-<model>.png` are committed; the per-layer and per-head plots are generated locally by `kvc.ipynb`. See [`plot/README.md`](plot/README.md) for an explanation of the `out-<model>.png` plots |
 | `results-*/` | Results; see each folder's `overall_summary.md` and `findings.md` |
