@@ -1,0 +1,18 @@
+{
+ "model": "Qwen3.5-9B",
+ "layers": 32,
+ "kv_layers": 8,
+ "skipped": [
+  "LinearAttentionLayer"
+ ],
+ "hybrid": false,
+ "shapes": [
+  [
+   "full",
+   4,
+   124,
+   256
+  ]
+ ],
+ "dtype": "bfloat16"
+}

@@ -1,0 +1,27 @@
+{
+ "model": "gemma-4-12B",
+ "dtype": "bfloat16",
+ "kv_layers": 48,
+ "train_layers": [
+  1,
+  6,
+  10,
+  11,
+  15,
+  20,
+  25,
+  30,
+  34,
+  35,
+  39,
+  44
+ ],
+ "single_token": false,
+ "head_bytes": [
+  64000,
+  128000
+ ],
+ "dict_sizes": [
+  16384
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "model": "Llama-2-7b-hf",
+ "layers": 32,
+ "kv_layers": 32,
+ "skipped": [],
+ "hybrid": false,
+ "shapes": [
+  [
+   "full",
+   32,
+   126,
+   128
+  ]
+ ],
+ "dtype": "float16"
+}

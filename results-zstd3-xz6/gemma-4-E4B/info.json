@@ -1,0 +1,24 @@
+{
+ "model": "gemma-4-E4B",
+ "layers": 42,
+ "kv_layers": 24,
+ "skipped": [
+  "DummyLayer"
+ ],
+ "hybrid": true,
+ "shapes": [
+  [
+   "full",
+   2,
+   125,
+   512
+  ],
+  [
+   "sliding",
+   2,
+   125,
+   256
+  ]
+ ],
+ "dtype": "bfloat16"
+}

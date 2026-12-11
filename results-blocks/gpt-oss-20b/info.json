@@ -1,0 +1,20 @@
+{
+ "model": "gpt-oss-20b",
+ "dtype": "bfloat16",
+ "kv_layers": 24,
+ "train_layers": [
+  2,
+  3,
+  10,
+  11,
+  18,
+  19
+ ],
+ "single_token": false,
+ "head_bytes": [
+  15872
+ ],
+ "dict_sizes": [
+  16384
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "model": "gpt2",
+ "layers": 12,
+ "kv_layers": 12,
+ "skipped": [],
+ "hybrid": false,
+ "shapes": [
+  [
+   "full",
+   12,
+   125,
+   64
+  ]
+ ],
+ "dtype": "float32"
+}

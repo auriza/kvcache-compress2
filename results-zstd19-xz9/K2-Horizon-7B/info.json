@@ -1,0 +1,16 @@
+{
+ "model": "K2-Horizon-7B",
+ "layers": 36,
+ "kv_layers": 36,
+ "skipped": [],
+ "hybrid": false,
+ "shapes": [
+  [
+   "full",
+   8,
+   1,
+   128
+  ]
+ ],
+ "dtype": "bfloat16"
+}

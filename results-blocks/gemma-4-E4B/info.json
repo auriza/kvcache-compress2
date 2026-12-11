@@ -1,0 +1,21 @@
+{
+ "model": "gemma-4-E4B",
+ "dtype": "bfloat16",
+ "kv_layers": 24,
+ "train_layers": [
+  1,
+  6,
+  10,
+  11,
+  15,
+  20
+ ],
+ "single_token": false,
+ "head_bytes": [
+  64000,
+  128000
+ ],
+ "dict_sizes": [
+  16384
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "model": "gpt-oss-20b",
+ "layers": 24,
+ "kv_layers": 24,
+ "skipped": [],
+ "hybrid": true,
+ "shapes": [
+  [
+   "full",
+   8,
+   124,
+   64
+  ],
+  [
+   "sliding",
+   8,
+   124,
+   64
+  ]
+ ],
+ "dtype": "bfloat16"
+}

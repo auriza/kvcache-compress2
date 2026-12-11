@@ -1,0 +1,40 @@
+How I set it up:
+- FP8: the E4M3 format, with one fp32 scale per token or per channel.
+- Q8_0: llama.cpp's format, with one fp16 scale for every 32 values, stored in llama.cpp's block layout. When a channel's 124 tokens don't divide evenly into blocks of 32, its last block is shorter.
+- Quantization and storage use the same direction, giving the 4 variants you asked for. Each is compressed with zstd -3 and zstd -19.
+- Quantization loses information, so I also measured each variant's error (relative to the original values). Without it, a smaller file can look better when it's actually less accurate.
+- I tested both quantizers before the full run. Their sizes match the formats exactly, and the Q8_0 files read back to the expected values. The full run took 42 seconds and uses 979 MB.
+
+Results for 16-bit caches (all models except fp32 GPT-2, with 1-token K2-Horizon left out):
+
+┌────────────────────────────────────────────┬──────────────────────────────┬────────────────┬────────────┐
+│                                            │ Ratio vs original after Zstd │ Bits per value │   Error    │
+├────────────────────────────────────────────┼──────────────────────────────┼────────────────┼────────────┤
+│ FP8                                        │ 2.2–2.4×                     │ 6.3–7.3        │ 1.7–2.6%   │
+├────────────────────────────────────────────┼──────────────────────────────┼────────────────┼────────────┤
+│ Q8_0                                       │ 1.9–2.0×                     │ 7.1–8.5        │ 0.32–1.04% │
+├────────────────────────────────────────────┼──────────────────────────────┼────────────────┼────────────┤
+│ Best lossless result (byte shuffle + LZMA) │ 1.42–1.49×                   │ —              │ 0%         │
+└────────────────────────────────────────────┴──────────────────────────────┴────────────────┴────────────┘
+
+GPT-2 started as fp32, so its ratios are about double: 4.4–5.1× for FP8 and 3.8–4.1× for Q8_0.
+
+What the results show:
+- Zstd helps FP8 much more than Q8_0. It shrinks FP8 files by a further 13–23%, because FP8's exponent bits repeat a lot, as bf16's do. Q8_0's 8-bit integers look nearly random to Zstd, so it saves only 0–8%.
+- zstd -3 is enough: zstd -19 adds at most about 1.5% (4% on GPT-2 FP8 values).
+- FP8's error stays around 2–2.6% whether it is scaled per token or per channel. With only 3 mantissa bits, its precision is relative to each value.
+- For keys with Q8_0, per channel is clearly more accurate (1.2–3.2× lower error; gpt-oss 0.33% vs 1.04%). A few key channels carry much larger values than the rest, so per-token blocks get a large scale that crushes the smaller channels. The cost is that per-channel Q8_0 keys compress 2–19% worse.
+- For values, the direction matters little.
+- K2-Horizon's 1-token cache can't be compared: each per-channel scale covers a single value, so those files end up larger than the original.
+
+Practical upshot:
+
+┌────────────────┬────────────────────────────┬──────────────────────────────────────────┐
+│  If you want   │            Use             │                  Result                  │
+├────────────────┼────────────────────────────┼──────────────────────────────────────────┤
+│ Smallest files │ FP8 per channel + zstd -3  │ about 2.4× smaller, about 2.6% error     │
+├────────────────┼────────────────────────────┼──────────────────────────────────────────┤
+│ Accuracy       │ Q8_0 per channel + zstd -3 │ about 1.9× smaller, about 0.3–0.5% error │
+└────────────────┴────────────────────────────┴──────────────────────────────────────────┘
+
+It shows the size difference clearly: the original 16-bit caches compress to only about 1.1–1.3×, while FP8 reaches about 2.3× and Q8_0 about 2.0×. On GPT-2's fp32 cache the gap is widest: about 1.08× without quantization, against 3.8–5.1× with it.

@@ -1,0 +1,16 @@
+{
+ "model": "Qwen3.5-9B",
+ "dtype": "bfloat16",
+ "kv_layers": 8,
+ "train_layers": [
+  7,
+  23
+ ],
+ "single_token": false,
+ "head_bytes": [
+  63488
+ ],
+ "dict_sizes": [
+  16384
+ ]
+}

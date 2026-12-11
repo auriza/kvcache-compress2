@@ -1,0 +1,23 @@
+{
+ "model": "K2-Horizon-7B",
+ "dtype": "bfloat16",
+ "kv_layers": 36,
+ "train_layers": [
+  1,
+  5,
+  9,
+  13,
+  17,
+  21,
+  25,
+  29,
+  33
+ ],
+ "single_token": true,
+ "head_bytes": [
+  256
+ ],
+ "dict_sizes": [
+  4608
+ ]
+}
