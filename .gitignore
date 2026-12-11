@@ -8,3 +8,4 @@ results-*/*/*/
 plot/*
 !plot/out-*.png
 !plot/seq-*.pt
+!plot/README.md
