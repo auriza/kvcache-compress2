@@ -177,6 +177,7 @@ These follow from the results above. Apart from the larger blocks and dictionari
 | `kvc_quantize.py` | FP8 / Q8_0 quantization, then zstd -3 / -19, with error measurement |
 | `kvc_blocks.py` | Per head vs per layer, with and without trained Zstd dictionaries, zstd -3 / -19 |
 | `kvc.ipynb` | Notebook that generates the `kvc-*.pt` caches and visualizes them (per-layer heatmaps, L2 norms, value histograms, KIVI-style 3D surfaces) |
+| `kvc-llama2.ipynb` | Earlier notebook: loads the Llama-2 cache and compares visualizations written by different coding agents (Qwen3.8 with Hax, Claude Opus 5.5 with Claude Code) |
 | `install_pytorch.sh` | Notes for setting up PyTorch, `transformers` and Jupyter on CPU or a CUDA 12.8 GPU cluster |
 | `plot/` | Notebook output: `seq-<model>.pt` (generated token IDs), `<model>/kvc_l*.png` and `kvc_h*.png` (per-layer and per-head plots), `out-<model>.png` (3D \|K\| / \|V\| surfaces). Only `seq-<model>.pt` and `out-<model>.png` are committed; the per-layer and per-head plots are generated locally by `kvc.ipynb` |
 | `results-*/` | Results; see each folder's `overall_summary.md` and `findings.md` |
