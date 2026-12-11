@@ -31,6 +31,36 @@ KIVI's observation is that keys look like the first case and values like the sec
 
 K2-Horizon-7B has no `out-` image: its cache holds only 1 token, so there is no token axis to plot.
 
+## Plots
+
+### gpt2
+
+![gpt2: |K| and |V| for head 0, layers 0, 1, 2, 3](out-gpt2.png)
+
+### Llama-2-7b-hf
+
+![Llama-2-7b-hf: |K| and |V| for head 0, layers 3, 7, 11, 15](out-Llama-2-7b-hf.png)
+
+### Llama-3.1-8B-Instruct
+
+![Llama-3.1-8B-Instruct: |K| and |V| for head 0, layers 3, 7, 11, 15](out-Llama-3.1-8B-Instruct.png)
+
+### Qwen3.5-9B
+
+![Qwen3.5-9B: |K| and |V| for head 0, layers 19, 23, 27, 31](out-Qwen3.5-9B.png)
+
+### gemma-4-12B
+
+![gemma-4-12B: |K| and |V| for head 0, layers 4, 10, 16, 22](out-gemma-4-12B.png)
+
+### gemma-4-E4B
+
+![gemma-4-E4B: |K| and |V| for head 0, layers 2, 5, 8, 11](out-gemma-4-E4B.png)
+
+### gpt-oss-20b
+
+![gpt-oss-20b: |K| and |V| for head 0, layers 2, 5, 8, 11](out-gpt-oss-20b.png)
+
 ## What the plots show
 
 These are observations from one head and one short prompt per model, so treat them as examples, not general rules.
